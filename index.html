@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L東京喰種 設定判別メモ</title>
+  <style>
+    :root{
+      --bg:#09090f; --phone:#10111a; --panel:rgba(255,255,255,.055); --panel2:rgba(0,0,0,.28);
+      --line:rgba(255,255,255,.10); --txt:#fff; --muted:#a1a1aa; --red:#ef4444; --red2:#fca5a5; --yellow:#fde047;
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,textarea{font:inherit}
+    .app{min-height:100vh;max-width:430px;margin:0 auto;background:linear-gradient(#181824,#0f1018 48%,#09090f);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.6)}
+    header{position:sticky;top:0;z-index:20;background:rgba(17,18,27,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:18px 20px 14px}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.brand{font-size:12px;font-weight:900;color:var(--red2)}h1{margin:2px 0 0;font-size:24px;line-height:1.1}.saved{margin-top:5px;color:var(--muted);font-size:11px}.estimate{border:1px solid rgba(252,165,165,.35);border-radius:18px;background:rgba(239,68,68,.15);padding:10px 15px;text-align:center}.estimate small{display:block;color:#fecaca;font-size:10px}.estimate b{display:block;font-size:38px;line-height:1;color:#fca5a5}
+    .screen{flex:1;overflow:auto;padding:20px 20px 116px;display:none}.screen.active{display:block}.panel{border:1px solid var(--line);background:var(--panel);border-radius:28px;padding:16px;box-shadow:0 16px 36px rgba(0,0,0,.18);margin-bottom:16px}.hero{background:linear-gradient(135deg,rgba(127,29,29,.88),rgba(24,24,27,.95),#000);overflow:hidden}.badge{display:inline-flex;background:rgba(239,68,68,.22);color:#fecaca;border-radius:999px;font-size:12px;font-weight:900;padding:5px 11px}.hero h2{font-size:40px;margin:14px 0 8px;line-height:1.08}.hero p{white-space:pre-line;color:#d4d4d8;font-size:14px;line-height:1.7}.primary{width:100%;border:0;border-radius:24px;background:var(--red);color:white;font-weight:1000;padding:15px 16px;box-shadow:0 12px 24px rgba(127,29,29,.42)}.primary:active,.btn:active,.tab:active,.hint-card button:active{transform:scale(.97)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{text-align:center}.stat span{font-size:11px;color:var(--muted)}.stat b{display:block;font-size:30px;color:#fca5a5}.stat:nth-child(2) b{color:var(--yellow)}.stat:nth-child(3) b{color:#fff}
+    h2,h3{margin:0 0 14px}label{display:block;margin-bottom:12px}.label{font-size:12px;font-weight:900;color:var(--muted);margin-bottom:5px}input,textarea{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.30);color:white;border-radius:18px;padding:13px 14px;outline:none}input:focus,textarea:focus{border-color:#f87171}textarea{min-height:100px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:18px;background:rgba(255,255,255,.1);color:white;font-weight:900;padding:12px}.btn.red{background:var(--red)}.btnrow{display:flex;gap:10px;flex-wrap:wrap}.rate-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:18px;background:var(--panel2);margin-bottom:8px}.rate-row small{display:block;color:var(--muted);font-size:11px}.rate-row b{color:#fecaca}
+    .group-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:8px;margin-bottom:12px}.group-tabs button{white-space:nowrap;border:0;border-radius:999px;padding:9px 14px;font-weight:1000;color:#d4d4d8;background:rgba(255,255,255,.1)}.group-tabs button.active{background:var(--red);color:#fff}.hint-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint-card{border:1px solid var(--line);border-radius:24px;background:rgba(0,0,0,.20);padding:12px}.thumb{position:relative;height:112px;width:100%;border:0;border-radius:20px;color:white;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 34px rgba(0,0,0,.25)}.thumb::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(255,255,255,.32),transparent 42%)}.count{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.72);border-radius:999px;padding:4px 8px;font-weight:1000}.thumb-text{position:relative;text-align:center;padding:0 8px}.thumb-text small{display:block;color:rgba(255,255,255,.62);font-size:10px;font-weight:900;letter-spacing:.08em}.thumb-text b{display:block;margin-top:4px;font-size:15px;line-height:1.25}.hint-name{font-size:14px;font-weight:1000;margin-top:10px;line-height:1.25}.hint-desc{font-size:12px;color:var(--muted);margin-top:4px;min-height:34px}.plusminus{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.plusminus button{border:0;border-radius:16px;padding:10px;font-weight:1000;color:white}.plusminus .plus{background:var(--red)}.plusminus .minus{background:rgba(255,255,255,.1)}
+    .bar-row{display:grid;grid-template-columns:56px 1fr 42px;gap:8px;align-items:center;margin-bottom:12px}.bar-label,.bar-num{font-size:14px;font-weight:1000}.bar-bg{height:12px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#ef4444,#fde047);border-radius:999px}.result-main{background:linear-gradient(135deg,rgba(127,29,29,.75),#000);}.result-flex{display:flex;justify-content:space-between;gap:14px;align-items:flex-end}.big-setting{font-size:90px;font-weight:1000;line-height:.9;color:#fca5a5}.confidence{background:rgba(255,255,255,.1);border-radius:24px;padding:12px;text-align:center}.confidence b{display:block;font-size:38px;color:var(--yellow)}.comment{margin-top:14px;border-radius:18px;background:rgba(0,0,0,.28);padding:12px;color:#fef3c7;font-size:13px;line-height:1.7}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summary div{border-radius:18px;background:rgba(0,0,0,.25);text-align:center;padding:12px}.summary span{font-size:11px;color:var(--muted)}.summary b{display:block;font-size:25px}.history-item{border:1px solid var(--line);border-radius:24px;background:rgba(0,0,0,.2);padding:14px;margin-bottom:12px}.history-top{display:flex;justify-content:space-between;gap:10px}.history-setting{background:rgba(239,68,68,.15);border-radius:18px;padding:8px 12px;text-align:center}.history-setting b{font-size:30px;color:#fca5a5}.history-meta{color:var(--muted);font-size:12px;margin-top:4px}.notice{font-size:12px;line-height:1.8;color:var(--muted)}
+    nav{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;border-top:1px solid var(--line);background:rgba(17,18,27,.96);backdrop-filter:blur(12px);padding:8px 8px 12px}nav button{border:0;border-radius:18px;background:transparent;color:#a1a1aa;font-weight:1000;padding:8px 2px}.nav-icon{font-size:19px;line-height:1}.nav-label{font-size:11px;margin-top:2px}nav button.active{background:var(--red);color:white;box-shadow:0 8px 18px rgba(127,29,29,.4)}
+    .tone-zinc{background:linear-gradient(135deg,#3f3f46,#18181b)}.tone-blue{background:linear-gradient(135deg,#1e40af,#18181b)}.tone-red{background:linear-gradient(135deg,#991b1b,#18181b)}.tone-gold{background:linear-gradient(135deg,#ca8a04,#7f1d1d)}.tone-rainbow{background:linear-gradient(135deg,#be185d,#eab308,#6d28d9)}.tone-purple{background:linear-gradient(135deg,#6b21a8,#7f1d1d)}.tone-white{background:linear-gradient(135deg,#d4d4d8,#27272a)}.tone-orange{background:linear-gradient(135deg,#9a3412,#18181b)}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="head">
+        <div><div class="brand">L 東京喰種</div><h1>設定判別メモ</h1><div class="saved" id="savedAt">最終保存 : 未保存</div></div>
+        <div class="estimate"><small>推定</small><b id="headBest">-</b></div>
+      </div>
+    </header>
+
+    <section id="home" class="screen active"></section>
+    <section id="input" class="screen"></section>
+    <section id="hint" class="screen"></section>
+    <section id="result" class="screen"></section>
+    <section id="history" class="screen"></section>
+
+    <nav id="bottomNav"></nav>
+  </div>
+
+<script>
+const STORAGE_KEY='tokyoGhoulSettingJudge_html_v1';
+const HISTORY_KEY='tokyoGhoulSettingJudge_html_history_v1';
+const settings=[1,2,3,4,5,6];
+const rateTable={
+  atInitial:[394.4,367.8,341.2,314.6,287.9,261.3],
+  reminiscence:[300.5,295.1,287.6,276.7,262.7,251.2],
+  rize:[2079.1,1906.5,1722.8,1478.9,1226.6,1074.9],
+  episodeBonus:[6620.2,5879.7,5114.5,4062.5,3166.7,2639.5],
+  bottomReplay:[290,280,270,255,240,225],
+  directAT:[12000,10000,8500,6500,5000,3800]
+};
+const hintGroups=[
+ {id:'at',title:'AT終了画面',items:[
+  {key:'atDefault',name:'金木研',hint:'デフォルト',type:'neutral',tone:'tone-zinc'},
+  {key:'atOdd',name:'亜門＆真戸',hint:'奇数設定示唆',type:'odd',tone:'tone-zinc'},
+  {key:'atEven',name:'鈴屋＆篠原',hint:'偶数設定示唆',type:'even',tone:'tone-blue'},
+  {key:'atNo1',name:'神代利世',hint:'設定1否定',type:'deny1',tone:'tone-purple'},
+  {key:'atHighWeak',name:'笛口親子',hint:'高設定示唆 弱',type:'highWeak',tone:'tone-orange'},
+  {key:'atHighStrong',name:'四方＆イトリ＆ウタ',hint:'高設定示唆 強',type:'highStrong',tone:'tone-red'},
+  {key:'at4Plus',name:'金木＆董香',hint:'設定4以上濃厚',type:'over4',tone:'tone-gold'},
+  {key:'at6',name:'あんていく全員集合',hint:'設定6濃厚',type:'only6',tone:'tone-rainbow'}]},
+ {id:'cz',title:'CZ終了カード',items:[
+  {key:'czEven',name:'鈴屋什造',hint:'偶数設定濃厚',type:'evenStrong',tone:'tone-blue'},
+  {key:'cz4Plus',name:'梟',hint:'設定4以上濃厚',type:'over4',tone:'tone-gold'},
+  {key:'cz6',name:'有馬貴将',hint:'設定6濃厚',type:'only6',tone:'tone-rainbow'}]},
+ {id:'invite',title:'月山招待状',items:[
+  {key:'invEven',name:'偶にはディナーでもどうだい？',hint:'偶数設定示唆',type:'even',tone:'tone-blue'},
+  {key:'invNo1',name:'不思議な香りだ…',hint:'設定1否定',type:'deny1',tone:'tone-zinc'},
+  {key:'invNo2',name:'君はなかなかの活字中毒らしいね',hint:'設定2否定',type:'deny2',tone:'tone-zinc'},
+  {key:'invNo3',name:'本は良いよね…',hint:'設定3否定',type:'deny3',tone:'tone-zinc'},
+  {key:'invNo4',name:'僕としたことがすまない',hint:'設定4否定',type:'deny4',tone:'tone-zinc'},
+  {key:'inv4Plus',name:'存分に楽しもうじゃないか',hint:'設定4以上濃厚',type:'over4',tone:'tone-gold'},
+  {key:'inv6',name:'特別な夜を楽しもうじゃないか',hint:'設定6濃厚',type:'only6',tone:'tone-rainbow'}]},
+ {id:'over',title:'獲得枚数表示',items:[
+  {key:'over456',name:'456 OVER',hint:'設定4以上濃厚',type:'over4',tone:'tone-gold'},
+  {key:'over666',name:'666 OVER',hint:'設定6濃厚',type:'only6',tone:'tone-rainbow'},
+  {key:'over1000_7',name:'1000-7 OVER',hint:'設定6濃厚',type:'only6',tone:'tone-rainbow'}]},
+ {id:'end',title:'エンディングカード',items:[
+  {key:'endOddWeak',name:'白 奇数弱',hint:'奇数設定示唆 弱',type:'odd',tone:'tone-white'},
+  {key:'endOddStrong',name:'白 奇数強',hint:'奇数設定示唆 強',type:'oddStrong',tone:'tone-white'},
+  {key:'endEvenWeak',name:'青 偶数弱',hint:'偶数設定示唆 弱',type:'even',tone:'tone-blue'},
+  {key:'endEvenStrong',name:'青 偶数強',hint:'偶数設定示唆 強',type:'evenStrong',tone:'tone-blue'},
+  {key:'endHighWeak',name:'赤 高設定弱',hint:'高設定示唆 弱',type:'highWeak',tone:'tone-red'},
+  {key:'endHighStrong',name:'赤 高設定強',hint:'高設定示唆 強',type:'highStrong',tone:'tone-red'},
+  {key:'endNo1',name:'銅 鈴屋什造',hint:'設定1否定',type:'deny1',tone:'tone-orange'},
+  {key:'endNo2',name:'銅 高槻泉',hint:'設定2否定',type:'deny2',tone:'tone-orange'},
+  {key:'endNo3',name:'銅 梟',hint:'設定3否定',type:'deny3',tone:'tone-orange'},
+  {key:'endNo4',name:'銅 エト',hint:'設定4否定',type:'deny4',tone:'tone-orange'},
+  {key:'end3Plus',name:'銀 金木研',hint:'設定3以上濃厚',type:'over3',tone:'tone-white'},
+  {key:'end4Plus',name:'金 神代利世',hint:'設定4以上濃厚',type:'over4',tone:'tone-gold'},
+  {key:'end5Plus',name:'金 隻眼の梟',hint:'設定5以上濃厚',type:'over5',tone:'tone-gold'},
+  {key:'end6',name:'虹 有馬貴将',hint:'設定6濃厚',type:'only6',tone:'tone-rainbow'}]}
+];
+const allHintCards=hintGroups.flatMap(g=>g.items);
+let activeTab='home', activeHintGroup='at';
+let inputs={title:'',games:0,atInitial:0,reminiscence:0,rize:0,episodeBonus:0,bottomReplay:0,directAT:0,memo:''};
+let counts=Object.fromEntries(allHintCards.map(i=>[i.key,0]));
+let history=[];
+let result={best:1,confidence:17,rates:[17,17,17,17,17,17],scores:[]};
+function n(v){const x=Number(v);return Number.isFinite(x)&&x>=0?x:0}
+function calcActual(g,c){return (!g||!c)?'-':`1/${Math.round(g/c)}`}
+function poissonScore(g,c,odds){if(!g||g<=0)return 0;const ex=g/odds,d=Math.abs(c-ex),s=Math.sqrt(ex+1);return Math.max(0,28-(d/s)*8)}
+function applyHintScore(score,setting,type,count){if(!count)return score;let x=score;
+ if(type==='odd')x+=setting%2===1?count*6:-count*2;
+ if(type==='oddStrong')x+=setting%2===1?count*10:-count*4;
+ if(type==='even')x+=setting%2===0?count*6:-count*2;
+ if(type==='evenStrong')x+=setting%2===0?count*12:-count*4;
+ if(type==='highWeak')x+=setting>=4?count*12:count*2;
+ if(type==='highStrong')x+=setting>=4?count*24:count;
+ if(type==='deny1'&&setting===1)x=0; if(type==='deny2'&&setting===2)x=0; if(type==='deny3'&&setting===3)x=0; if(type==='deny4'&&setting===4)x=0;
+ if(type==='over3'&&setting<3)x=0; if(type==='over4'&&setting<4)x=0; if(type==='over5'&&setting<5)x=0; if(type==='only6'&&setting!==6)x=0;
+ return Math.max(0,x)}
+function compute(){const scores=settings.map((setting,i)=>{let score=20;score+=poissonScore(inputs.games,inputs.atInitial,rateTable.atInitial[i]);score+=poissonScore(inputs.games,inputs.reminiscence,rateTable.reminiscence[i]);score+=poissonScore(inputs.games,inputs.rize,rateTable.rize[i]);score+=poissonScore(inputs.games,inputs.episodeBonus,rateTable.episodeBonus[i]);score+=poissonScore(inputs.games,inputs.bottomReplay,rateTable.bottomReplay[i]);score+=poissonScore(inputs.games,inputs.directAT,rateTable.directAT[i]);allHintCards.forEach(item=>{score=applyHintScore(score,setting,item.type,counts[item.key]||0)});return Math.max(0,score)});const total=scores.reduce((a,b)=>a+b,0)||1;const rates=scores.map(s=>Math.round(s/total*100));const max=Math.max(...rates);result={scores,rates,best:settings[rates.indexOf(max)],confidence:max}}
+function totalHints(){return Object.values(counts).reduce((a,b)=>a+b,0)}
+function comment(){if(!inputs.games)return '総回転数を入力すると、確率系の判別が始まります。'; if(result.best>=5)return '高設定寄りの要素が強めです。確定系や否定系が出ている場合はさらに強く見られます。'; if(result.best>=4)return '中間以上寄りです。AT直撃や高設定示唆の追加サンプルを見たい状態です。'; return '現状は低〜中間寄りです。サンプルが少ない場合はブレやすいため、示唆系も合わせて確認してください。'}
+function save(){const savedAt=new Date().toLocaleString('ja-JP');localStorage.setItem(STORAGE_KEY,JSON.stringify({inputs,counts,savedAt}));document.getElementById('savedAt').textContent='最終保存 : '+savedAt}
+function saveHistory(){const item={id:Date.now(),savedAt:new Date().toLocaleString('ja-JP'),title:inputs.title||'実戦メモ',inputs:{...inputs},counts:{...counts},result:{...result},totalHints:totalHints()};history=[item,...history].slice(0,20);localStorage.setItem(HISTORY_KEY,JSON.stringify(history));render('history')}
+function loadHistoryItem(id){const item=history.find(h=>h.id===id);if(!item)return;inputs={...inputs,...item.inputs};counts={...counts,...item.counts};render('result')}
+function setTab(tab){activeTab=tab;render()}
+function setGroup(id){activeHintGroup=id;render('hint')}
+function updateInput(key,value){inputs[key]=key==='title'||key==='memo'?value:n(value);render(activeTab)}
+function addCount(key){counts[key]=(counts[key]||0)+1;render('hint')}
+function subCount(key){counts[key]=Math.max(0,(counts[key]||0)-1);render('hint')}
+function resetAll(){if(!confirm('入力内容をすべてリセットしますか？'))return;inputs={title:'',games:0,atInitial:0,reminiscence:0,rize:0,episodeBonus:0,bottomReplay:0,directAT:0,memo:''};counts=Object.fromEntries(allHintCards.map(i=>[i.key,0]));render(activeTab)}
+function bars(){return settings.map((s,i)=>`<div class="bar-row"><div class="bar-label">設定${s}</div><div class="bar-bg"><div class="bar" style="width:${result.rates[i]}%"></div></div><div class="bar-num">${result.rates[i]}%</div></div>`).join('')}
+function actualRows(){const rows=[['AT初当り','atInitial',rateTable.atInitial],['レミニセンス','reminiscence',rateTable.reminiscence],['大喰いの利世','rize',rateTable.rize],['エピソードボーナス','episodeBonus',rateTable.episodeBonus],['下段リプレイ','bottomReplay',rateTable.bottomReplay],['AT直撃','directAT',rateTable.directAT]];return rows.map(r=>`<div class="rate-row"><div><strong>${r[0]}</strong><small>設定1: 1/${r[2][0]} / 設定6: 1/${r[2][5]}</small></div><b>${calcActual(inputs.games,inputs[r[1]])}</b></div>`).join('')}
+function inputField(label,key){return `<label><div class="label">${label}</div><input type="number" min="0" value="${inputs[key]}" oninput="updateInput('${key}',this.value)"></label>`}
+function hintCard(item){return `<div class="hint-card"><button class="thumb ${item.tone}" onclick="addCount('${item.key}')"><span class="count">${counts[item.key]||0}</span><span class="thumb-text"><small>THUMBNAIL</small><b>${item.name}</b></span></button><div class="hint-name">${item.name}</div><div class="hint-desc">${item.hint}</div><div class="plusminus"><button class="plus" onclick="addCount('${item.key}')">+1</button><button class="minus" onclick="subCount('${item.key}')">-1</button></div></div>`}
+function renderHome(){return `<div class="panel hero"><span class="badge">スマホアプリ風UI</span><h2>今日の台を<br>すぐ判別</h2><p>入力・示唆・結果・履歴をタブで切り替える設定判別メモです。</p><button class="primary" onclick="setTab('input')">判別を始める</button></div><div class="stats"><div class="panel stat"><span>推定</span><b>${result.best}</b></div><div class="panel stat"><span>最大割合</span><b>${result.confidence}%</b></div><div class="panel stat"><span>示唆数</span><b>${totalHints()}</b></div></div><div class="panel"><h3>設定割合</h3>${bars()}</div><div class="panel"><h3>次にやること</h3><button class="btn" onclick="setTab('input')">1. 回転数・初当りを入力</button><br><br><button class="btn" onclick="setTab('hint')">2. 示唆カードをタップ</button><br><br><button class="btn" onclick="setTab('result')">3. 結果を見る</button></div>`}
+function renderInput(){return `<div class="panel"><h2>基本データ</h2><label><div class="label">メモタイトル</div><input value="${escapeHtml(inputs.title)}" placeholder="例：7/15 〇〇店 123番台" oninput="updateInput('title',this.value)"></label>${inputField('総回転数','games')}<div class="grid2">${inputField('AT初当り','atInitial')}${inputField('レミニセンス','reminiscence')}${inputField('大喰いの利世','rize')}${inputField('エピボ','episodeBonus')}${inputField('下段リプレイ','bottomReplay')}${inputField('AT直撃','directAT')}</div><label><div class="label">自由メモ</div><textarea placeholder="挙動、グラフ、示唆、やめ時判断など" oninput="updateInput('memo',this.value)">${escapeHtml(inputs.memo)}</textarea></label><div class="btnrow"><button class="btn" onclick="resetAll()">全リセット</button></div></div><div class="panel"><h3>実測確率</h3>${actualRows()}</div>`}
+function renderHint(){const group=hintGroups.find(g=>g.id===activeHintGroup)||hintGroups[0];return `<div class="group-tabs">${hintGroups.map(g=>`<button class="${g.id===activeHintGroup?'active':''}" onclick="setGroup('${g.id}')">${g.title}</button>`).join('')}</div><div class="hint-grid">${group.items.map(hintCard).join('')}</div>`}
+function renderResult(){return `<div class="panel result-main"><div class="result-flex"><div><div class="label">推定設定</div><div class="big-setting">${result.best}</div></div><div class="confidence"><small>最大割合</small><b>${result.confidence}%</b></div></div><div class="comment">${comment()}</div></div><div class="panel"><h3>設定別割合</h3>${bars()}</div><div class="panel"><h3>判別サマリー</h3><div class="summary"><div><span>総回転数</span><b>${inputs.games}</b></div><div><span>示唆入力数</span><b>${totalHints()}</b></div></div><button class="primary" style="margin-top:14px" onclick="saveHistory()">この結果を履歴保存</button></div><div class="panel"><h3>注意</h3><p class="notice">このアプリは課題用の簡易判別ツールです。実際の設定や遊技結果を保証するものではありません。下段リプレイ・AT直撃の値は仮置きです。</p></div>`}
+function renderHistory(){if(!history.length)return `<div class="panel"><h2>保存履歴</h2><p class="notice">まだ履歴がありません。結果タブから保存できます。</p></div>`;return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h2 style="margin:0">保存履歴</h2><p class="notice" style="margin:4px 0 0">最大20件まで保存</p></div><button class="btn" onclick="history=[];localStorage.setItem(HISTORY_KEY,'[]');render('history')">全削除</button></div></div>${history.map(item=>`<div class="history-item"><div class="history-top"><div><strong>${escapeHtml(item.title)}</strong><div class="history-meta">${item.savedAt}</div><div style="margin-top:8px;font-size:14px">総回転数 ${item.inputs.games}G / 示唆 ${item.totalHints}件</div></div><div class="history-setting"><small>設定</small><b>${item.result.best}</b></div></div><button class="btn" style="width:100%;margin-top:12px" onclick="loadHistoryItem(${item.id})">この履歴を復元</button></div>`).join('')}`}
+function escapeHtml(str){return String(str).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]))}
+function render(forceTab){if(forceTab)activeTab=forceTab;compute();save();document.getElementById('headBest').textContent=result.best;['home','input','hint','result','history'].forEach(id=>document.getElementById(id).classList.toggle('active',id===activeTab));document.getElementById('home').innerHTML=renderHome();document.getElementById('input').innerHTML=renderInput();document.getElementById('hint').innerHTML=renderHint();document.getElementById('result').innerHTML=renderResult();document.getElementById('history').innerHTML=renderHistory();renderNav()}
+function renderNav(){const tabs=[['home','⌂','ホーム'],['input','✎','入力'],['hint','▣','示唆'],['result','◎','結果'],['history','▤','履歴']];document.getElementById('bottomNav').innerHTML=tabs.map(t=>`<button class="${activeTab===t[0]?'active':''}" onclick="setTab('${t[0]}')"><div class="nav-icon">${t[1]}</div><div class="nav-label">${t[2]}</div></button>`).join('')}
+function init(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const saved=JSON.parse(raw);inputs={...inputs,...(saved.inputs||{})};counts={...counts,...(saved.counts||{})};document.getElementById('savedAt').textContent='最終保存 : '+(saved.savedAt||'復元済み')}}catch(e){}try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){history=[]}render()}
+init();
+</script>
+</body>
+</html>
